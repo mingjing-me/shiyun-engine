@@ -97,13 +97,13 @@ test('⑦ 校准案①二校（癸丑甲子己亥甲戌，东森 2026-11-24）�
   assert.equal(r.flowState.state, 'leaking');       // 漏：扶而不立
   assert.equal(r.baYun, '得世·扶立');
   assert.equal(r.baYunKey, 'bayun.propped');
-  assert.equal(r.stagnant.stagnant, false);         // 不是卡存——供应有效，只是不彻底
+  assert.equal(r.stagnant.stagnant, false);         // 不是卡住——供应有效，只是不彻底
   assert.equal(r.jiuYun.fireAux, false);            // 水多火灭
   assert.equal(r.jiuYun.verdict, 'jiuyun.supply-cut'); // 九运供应断档
   assert.ok(r.keys.includes('era.leaking'));
 });
 
-test('⑧ 校准案②二校（己酉丙寅戊午癸丑，东森 2026-11-24）：金水在而隔断——泄不通补不得，卡存', () => {
+test('⑧ 校准案②二校（己酉丙寅戊午癸丑，东森 2026-11-24）：金水在而隔断——泄不通补不得，卡住', () => {
   // 戊土坐午羊刃、丙火透、寅午半合火。金水都在盘上（酉/丑中辛、癸/丑中癸），但金在年、水在时，
   // 中间寅午半合火把路烧成火土——不是缺金水，是金水各自孤着生不起来。丙午年=最后一条泄口被切断。
   const r = classifyEra({
@@ -117,12 +117,12 @@ test('⑧ 校准案②二校（己酉丙寅戊午癸丑，东森 2026-11-24）�
   assert.equal(r.jiuYun.blocked, true);
   assert.equal(r.jiuYun.metalWaterMain, false);     // 供了也用不上
   assert.equal(r.jiuYun.verdict, 'jiuyun.blocked');
-  assert.equal(r.stagnant.stagnant, true);          // 两头都堵=卡存
+  assert.equal(r.stagnant.stagnant, true);          // 两头都堵=卡住
   assert.ok(r.keys.includes('era.blocked') && r.keys.includes('era.stagnant'));
 });
 
 test('⑨ 意义观照轴（东森 2026-11-24·定风波层）', () => {
-  // 卡存之盘：九运给「存在的正当性」= native（不再按成败判刑）
+  // 卡住之盘：九运给「存在的正当性」= native（不再按成败判刑）
   const st = classifyEra({
     wuxingScore: { 木: 2, 火: 2.8, 土: 4.3, 金: 1.3, 水: 1.5 },
     dayMasterWuxing: '土', isStrong: true, hanNuan: '燥',

@@ -57,7 +57,7 @@ export function eraSupply(era) {
  * @typedef {Object} EraInput
  * @property {Record<string, number>} wuxingScore  五行分值（含量，仅作参考，不主导判定）
  * @property {string} dayMasterWuxing              日主五行
- * @property {boolean|null} [isStrong]             身强弱；土日主判通塞时传 null（不以强弱论）
+ * @property {boolean|null} [isStrong]             身强弱；土日主判淤塞时传 null（不以强弱论）
  * @property {'寒'|'燥'|'湿'|'中和'} [hanNuan]
  * @property {{isCong:boolean, wangElement?:string|null, joint?:string}} [congGe]  从格信息
  * @property {{shuMu:boolean, xieJin:boolean, runShui:boolean}} [flow]  流通信号：木疏(有根未合)/金泄(透)/水润(显)
@@ -141,7 +141,7 @@ function unholdableOf(input, needsEarth, primaryNeed, yong) {
 }
 
 /**
- * 通塞层（东森 2026-11-24 二校）：「有而不通」比「缺」难断——缺补就行，不通要找堵在哪一段。
+ * 淤塞层（东森 2026-11-24 二校）：「有而不通」比「缺」难断——缺补就行，不通要找堵在哪一段。
  *  漏 leaking：需之神到位而底下渗（托不住底）——扶而不立
  *  断 blocked：所供之神在盘而接不上（金水被火土隔断，各自孤着）——供了也用不上
  *  堵点常在两个字的中间（案②：金在年、水在时，中间寅午半合火把路烧成火土）。
@@ -165,7 +165,7 @@ function flowStateOf(input, unholdable, yong) {
  * 八运只问世俗供应（成没成、有没有）；九运双轴：世俗供应 + 意义观照。
  * 观照轴三态：
  *  原生 native：精神有根（印气足）或感受有出口（食伤有气），或天生离相（空亡/华盖重），
- *    以及卡存之盘——被成败判刑多年者，九运给的是「存在的正当性」：以不同方式活着=正当。
+ *    以及卡住之盘——被成败判刑多年者，九运给的是「存在的正当性」：以不同方式活着=正当。
  *  学习 learning：财官结构为主（八运舞台盘）——要学的是下场，从舞台逻辑切换到观照逻辑。
  * 注：舞台上永远只有 20%（东森 80/20 观察）——本轴为那 80% 而设。
  */
@@ -178,7 +178,7 @@ function meaningAxisOf(input, stagnant) {
   const shiShangShare = (sc[woSheng] || 0) / total;
   const caiGuanShare = ((sc[KE[dm]] || 0) + (sc[Object.keys(KE).find(k => KE[k] === dm)] || 0)) / total;
   const detached = !!(input.flow?.voidHeavy || input.flow?.huaGai); // 空亡/华盖重（集成方信号）
-  if (stagnant.stagnant) return { axis: 'native', why: '卡存者九运得宽宥：存在的正当性，不再按成败判刑' };
+  if (stagnant.stagnant) return { axis: 'native', why: '卡住者九运得宽宥：存在的正当性，不再按成败判刑' };
   if (yinShare >= 0.25 || shiShangShare >= 0.25 || detached) { // CALIB 0.25
     return { axis: 'native', why: '精神有根或感受有出口——意义回归里的适者' };
   }
@@ -189,11 +189,11 @@ function meaningAxisOf(input, stagnant) {
 }
 
 /**
- * 「卡存」第三态（东森 2026-11-24 定）：
+ * 「卡住」第三态（东森 2026-11-24 定）：
  * 有格局的盘才有好坏运；两头都堵（泄不通、补不得）或喜忌不明的盘，
  * 金水不会好、火土也不会好——走什么运都只是以不同方式活着。
- * 判据：①通塞为「断」（所供接不上）；②主气无出口（某行独大≥0.45 而喜忌不明）。
- * 注意：「漏」（扶而不立）不算卡存——供应有效，只是不彻底。
+ * 判据：①淤塞为「断」（所供接不上）；②主气无出口（某行独大≥0.45 而喜忌不明）。
+ * 注意：「漏」（扶而不立）不算卡住——供应有效，只是不彻底。
  */
 function stagnantOf(input, flowState, yong) {
   const sc = input.wuxingScore, total = totalOf(sc) || 1;

@@ -7,10 +7,12 @@
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { createRequire } from 'node:module';
 import { z } from 'zod';
 import { eraYears, eraSupply, classifyEra, overlayDaYun, yearMarkers } from './index.js';
 
-const server = new McpServer({ name: 'shiyun-engine', version: '0.5.0' });
+const pkg = createRequire(import.meta.url)('../package.json');
+const server = new McpServer({ name: 'shiyun-engine', version: pkg.version });
 
 const text = (obj) => ({ content: [{ type: 'text', text: JSON.stringify(obj, null, 1) }] });
 
@@ -38,14 +40,14 @@ server.tool(
   'classify_era',
   '个人命盘×世运叠加判定（核心）。公理：不看含量看喜用——八运看用不用土（强弱不主导），' +
   '九运能用火而非用土。输出判定键：八运（得世/扶立/反埋/不济/间接受惠）、九运（火辅/金水主场/解燥/供应断/隔断）、' +
-  '通塞（漏/断）、卡存、意义观照轴（定风波层）。',
+  '淤塞（漏/断）、卡住、意义观照轴（定风波层）。',
   {
     wuxingScore: z.object({
       木: z.number().default(0), 火: z.number().default(0), 土: z.number().default(0),
       金: z.number().default(0), 水: z.number().default(0),
     }).describe('五行分值（含量，仅参考不主导）'),
     dayMasterWuxing: z.enum(['木', '火', '土', '金', '水']).describe('日主五行'),
-    isStrong: z.boolean().nullable().optional().describe('身强弱；土日主判通塞时传 null'),
+    isStrong: z.boolean().nullable().optional().describe('身强弱；土日主判淤塞时传 null'),
     hanNuan: z.enum(['寒', '燥', '湿', '中和']).optional().describe('寒暖燥湿'),
     congGe: z.object({
       isCong: z.boolean(), wangElement: z.enum(['木', '火', '土', '金', '水']).nullable().optional(),
@@ -59,7 +61,7 @@ server.tool(
       metalWaterLinked: z.boolean().optional().describe('金水是否连通'),
       voidHeavy: z.boolean().optional().describe('空亡重'),
       huaGai: z.boolean().optional().describe('华盖重'),
-    }).optional().describe('流通/通塞信号'),
+    }).optional().describe('流通/淤塞信号'),
   },
   ANNOT,
   async (input) => text(classifyEra(input)),
