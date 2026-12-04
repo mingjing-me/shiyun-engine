@@ -57,7 +57,7 @@ export function eraSupply(era) {
  * @typedef {Object} EraInput
  * @property {Record<string, number>} wuxingScore  五行分值（含量，仅作参考，不主导判定）
  * @property {string} dayMasterWuxing              日主五行
- * @property {boolean|null} [isStrong]             身强弱；土日主判通塞时传 null（不以强弱论）
+ * @property {boolean|null} [isStrong]             身强弱；土日主判通塞时传 null（规则#209 专业判定，与输出键「淤塞」非同一概念）
  * @property {'寒'|'燥'|'湿'|'中和'} [hanNuan]
  * @property {{isCong:boolean, wangElement?:string|null, joint?:string}} [congGe]  从格信息
  * @property {{shuMu:boolean, xieJin:boolean, runShui:boolean}} [flow]  流通信号：木疏(有根未合)/金泄(透)/水润(显)

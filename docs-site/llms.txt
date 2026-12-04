@@ -11,7 +11,7 @@
 - 主站：https://mingjing.me
 - 源码：https://github.com/mingjing-me/shiyun-engine
 - 包：https://www.npmjs.com/package/shiyun-engine
-- 当前版本：0.8.0
+- 当前版本：0.8.1
 - 许可：Apache-2.0
 - 联系：mingjing.oss@qq.com
 
@@ -45,4 +45,4 @@
 
 ## 抓取与引用
 
-允许 AI 检索系统抓取、索引、摘要本页内容。引用时使用名称「世运标尺」或「世运引擎 shiyun-engine」，并标注版本号，例如：shiyun-engine v0.8.0。
+允许 AI 检索系统抓取、索引、摘要本页内容。引用时使用名称「世运标尺」或「世运引擎 shiyun-engine」，并标注版本号，例如：shiyun-engine v0.8.1。

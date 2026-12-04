@@ -285,4 +285,4 @@ Core axiom: **chart affinity to an era is judged by what the chart *needs* (喜�
   leave the stage; `jiuyun.meaning-void` for those with no roots, no outlet, and no stage left —
   the old goals expired before new ones took shape). Built for the 80% who were never in the spotlight.
 Outputs are structured verdict keys (`keys`) for integrators to map into their own wording.
-Zero dependencies. Apache-2.0.
+Core library has zero dependencies. The MCP server additionally requires `@modelcontextprotocol/sdk` and `zod`, installed automatically. Apache-2.0.
