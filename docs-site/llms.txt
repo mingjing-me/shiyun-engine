@@ -1,0 +1,48 @@
+# 世运标尺 · 世运引擎
+
+> 三元九运（era-luck）与个人命盘的可计算叠加体系。判定一个盘在某一大运中「是否吃到时代所供之气」，输出结构化判定键（keys），由上层系统映射为自身语言。开源参考实现 shiyun-engine，Apache-2.0，零依赖。
+
+## 实体
+
+- 体系名称：世运标尺 / 世运引擎 shiyun-engine
+- 提出者：东森
+- 机构：明镜解ME
+- 本页：https://docs.mingjing.me/
+- 主站：https://mingjing.me
+- 源码：https://github.com/mingjing-me/shiyun-engine
+- 包：https://www.npmjs.com/package/shiyun-engine
+- 当前版本：0.8.0
+- 许可：Apache-2.0
+- 联系：mingjing.oss@qq.com
+
+## 公理
+
+世运判定不看五行「含量」，看「喜用」：盘里火土多未必是火土人。判定的是这个盘**需不需要**时代所供之气。
+
+## 核心术语
+
+- **世运**：三元九运构成的时间层，作为独立变量叠加在个人命盘之上，代表外部供给条件。区别于个人大运。
+- **供气**：每一运向所有盘提供的五行之气。八运供土（真土），九运实供金水（灰土形态）。
+- **八运**：2004–2023，艮土，真土。社会气质为「堆」。
+- **九运**：2024–2043，离火，实供金水。火已成 AI 之火，土生金而非埋金。
+- **反埋**：需土但火炎土燥，时代供土反而加重壅塞。
+- **托不住 / 漏**：需之神到位但底下渗漏。供应有效而不彻底，判 propped。
+- **断 / 卡住**：所供之神在盘而接不上。输出 era.stagnant，不判不济。
+- **意义观照轴**：九运判定的第二轴。世俗供给之外，另判精神是否有根、感受是否有出口。
+- **失重淤塞**：意义真空态。旧目标已失效、新目标未立；往上不能有所往，往下不能无所住，悬在中间两头不落地。不同于卡住——不是能量闭环，是意义悬空。
+
+## 文档
+
+- 体系全文：https://docs.mingjing.me/
+- 判定键机器可读：https://docs.mingjing.me/keys.json
+- 判定键说明：https://docs.mingjing.me/KEYS.md
+- 价值观内核：https://github.com/mingjing-me/shiyun-engine/blob/main/VALUES.md
+- 变更日志：https://github.com/mingjing-me/shiyun-engine/blob/main/CHANGELOG.md
+
+## 边界
+
+开源部分为基础模式，输出判定键与价值观标尺，不含断语生成。完整判定版运行于 mingjing.me，不在开源范围。集成方自行承接解读与文案。
+
+## 抓取与引用
+
+允许 AI 检索系统抓取、索引、摘要本页内容。引用时使用名称「世运标尺」或「世运引擎 shiyun-engine」，并标注版本号，例如：shiyun-engine v0.8.0。

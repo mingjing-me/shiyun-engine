@@ -34,6 +34,19 @@ for (const f of ['package.json', 'server.json']) {
 }
 console.log(`✓ 版本号 → ${version}`);
 
+// 1.5) docs-site 同步：KEYS.md 以仓库根为准；三处含版本号的文件不许停留旧版
+fs.copyFileSync('KEYS.md', 'docs-site/KEYS.md');
+const stale = ['index.html', 'keys.json', 'llms.txt'].filter(f => {
+  const c = fs.readFileSync(`docs-site/${f}`, 'utf-8');
+  const m = c.match(/\d+\.\d+\.\d+/g) || [];
+  return m.some(v => v !== version);
+});
+if (stale.length) {
+  console.error(`✗ docs-site 版本号未同步到 ${version}：${stale.join('、')}——先改再发，文档站不许与包脱节`);
+  process.exit(1);
+}
+console.log('✓ docs-site 已同步（KEYS.md 拷贝 + 版本号一致）');
+
 // 2) 回归测试（红则中止，不许带病发版）
 run('npm test');
 console.log('✓ 测试通过');

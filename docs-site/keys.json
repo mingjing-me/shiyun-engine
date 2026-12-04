@@ -1,0 +1,42 @@
+{
+  "termSet": "世运标尺术语体系",
+  "version": "0.8.0",
+  "license": "Apache-2.0",
+  "author": "东森",
+  "publisher": "明镜解ME",
+  "homepage": "https://docs.mingjing.me/",
+  "repo": "https://github.com/mingjing-me/shiyun-engine",
+  "stability": "键名一经发布不可更改，只能新增或标注 deprecated",
+  "keys": [
+    { "key": "era.needs-earth", "layer": "era", "label": "需土为用", "description": "盘需土为主要喜用。八运判定的前提项。" },
+    { "key": "era.dry-overload", "layer": "era", "label": "火炎土燥", "description": "燥气过载，土不生金的前置条件。" },
+    { "key": "era.leaking", "layer": "era", "label": "漏·扶而不立", "description": "土或火托不住（有而不固）。供应有效而不彻底，人托着能站，人撤则塌。" },
+    { "key": "era.blocked", "layer": "era", "label": "断·通路阻断", "description": "金水各自孤着，位置被火土隔断，生不起来。" },
+    { "key": "era.stagnant", "layer": "era", "label": "卡住", "description": "能量不流通或喜忌不明的第三态。不判不济，判以不同方式活着。" },
+    { "key": "bayun.favored", "layer": "bayun", "label": "得世", "description": "以土为主要喜用，八运供土正合其需。" },
+    { "key": "bayun.fire-assisted", "layer": "bayun", "label": "间接受惠", "description": "火为辅用，生土而不主事。" },
+    { "key": "bayun.buried", "layer": "bayun", "label": "反埋", "description": "需土但火炎土燥，燥上加燥，土不生金。" },
+    { "key": "bayun.propped", "layer": "bayun", "label": "得世扶立", "description": "需土而底下渗漏。供应有效而不彻底，人托着能站，人撤则塌。" },
+    { "key": "bayun.off", "layer": "bayun", "label": "不济", "description": "身旺火土已壅要泄，或不用土。" },
+    { "key": "jiuyun.fire-aux", "layer": "jiuyun", "label": "火为辅用", "description": "寒局、需调候、身弱土主吃火者。九运之火断小吉，不断大发。" },
+    { "key": "jiuyun.metal-water-main", "layer": "jiuyun", "label": "金水得主场", "description": "金水为喜用者得主场。" },
+    { "key": "jiuyun.main-plus-aux", "layer": "jiuyun", "label": "金水主火辅双得", "description": "金水为喜用，火亦为辅用。" },
+    { "key": "jiuyun.rescue", "layer": "jiuyun", "label": "解燥得救", "description": "八运被埋者，九运金水解燥而救。" },
+    { "key": "jiuyun.supply-cut", "layer": "jiuyun", "label": "供应断档", "description": "八运靠时代补缺者，九运土退，无人再替他补。" },
+    { "key": "jiuyun.blocked", "layer": "jiuyun", "label": "接不上", "description": "所供之神在盘，而通路被烧断。" },
+    { "key": "jiuyun.neutral", "layer": "jiuyun", "label": "均不显著", "description": "金水、火辅、埋、断皆不成立——平盘，无突出世运加成。" },
+    { "key": "jiuyun.meaning-native", "layer": "meaning", "label": "精神有根", "description": "印气足、食伤有气、空亡华盖重，以及卡住之盘。九运给的是存在的正当性。" },
+    { "key": "jiuyun.meaning-learning", "layer": "meaning", "label": "需学下场", "description": "财官结构为主的八运舞台盘，九运要换一副尺子量自己。" },
+    { "key": "jiuyun.meaning-void", "layer": "meaning", "label": "失重淤塞", "description": "意义真空：旧目标已失效、新目标未立。往上不能有所往，往下不能无所住，悬在中间两头不落地。精神无根、感受无出口，但不同于卡住——不是能量闭环，是意义悬空。" }
+  ],
+  "dynamicKeys": [
+    { "pattern": "era.primary-need-{木|火|土|金|水}", "label": "首需之行", "description": "喜用推导出的第一需求。" },
+    { "pattern": "era.yong-{喜用序列|open}", "label": "喜用快照", "description": "喜用组合快照，如 era.yong-金水；喜忌不明时为 era.yong-open。" }
+  ],
+  "inputSignals": [
+    "flow.shuMu", "flow.xieJin", "flow.runShui",
+    "flow.blocked", "flow.metalWaterLinked", "flow.voidHeavy", "flow.huaGai",
+    "congGe.isCong", "congGe.wangElement", "congGe.joint",
+    "hanNuan", "isStrong"
+  ]
+}
