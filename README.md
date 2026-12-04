@@ -87,7 +87,7 @@ eraSupply('九运'); // → { gives:['金','水'], texture:'灰土', note:'土�
 classifyEra({
   wuxingScore: { 木: 1, 火: 3.5, 土: 3, 金: 0.5, 水: 0 },  // 含量仅作参考，不主导
   dayMasterWuxing: '土',
-  isStrong: null,        // 土日主判淤塞时不以强弱论，传 null
+  isStrong: null,        // 土日主判通塞时不以强弱论，传 null
   hanNuan: '燥',
   congGe: { isCong: true, wangElement: '火', joint: '火土' },
   flow: { shuMu: false, xieJin: false, runShui: false },   // 木疏/金泄/水润
@@ -169,7 +169,7 @@ yearMarkers(2027); // → { isSummaryYear:true, window:'2027-2031', level:10, no
   九运供金水也接不上（`jiuyun.blocked`）。
   位置类信号由集成方排盘层提供：`flow.blocked` / `flow.metalWaterLinked`。
 
-两案同病：一个漏、一个断——**土这行，判的从来不是多和少，是通不通**（与规则#209「土判淤塞不判旺衰」同血脉）。
+两案同病：一个漏、一个断——**土这行，判的从来不是多和少，是通不通**（与规则#209「土判通塞不判旺衰」同血脉）。
 
 ### 「卡住」第三态（东森 2026-11-24 定）
 
@@ -192,6 +192,10 @@ yearMarkers(2027); // → { isSummaryYear:true, window:'2027-2031', level:10, no
   以不同方式活着，本身就是正当，不是失败态。
 - `jiuyun.meaning-learning`：财官结构为主的八运舞台盘——九运要学的是下场，
   换一副尺子量自己。
+- `jiuyun.meaning-void`（失重淤塞，东森 2026-11-30 定）：精神无根、感受无出口、
+  亦无明确舞台可下——旧目标已失效、新目标未立，往上不能有所往，往下不能无所住，
+  悬在中间两头不落地。与「卡住」不同：卡住是能量闭环无出口（能量层），
+  失重淤塞是意义悬空（意义层）。
 
 **80/20 观察（东森）**：任何时代，舞台上只有 20% 的人，80% 的人在看戏或幕后；
 但几乎所有故事与算法工具都在为那 20% 服务。本轴为那 80% 而设——
@@ -219,10 +223,12 @@ yearMarkers(2027); // → { isSummaryYear:true, window:'2027-2031', level:10, no
 
 - `jiuyun.fire-aux`：火为辅用——寒局、需调候之火、身弱土主吃火者，九运的火断小吉、不断大发。
 - `jiuyun.metal-water-main`：九运主供金水之气——金水为喜用者得主场。
-- `jiuyun.earth-bears-metal`：九运**土生金而非埋金**——个人能拿得出的真东西（金）出土；
-  火已成银河AI之火：平权（土）垄断、主真智流（水），与八运的资源特权相反。
 - `jiuyun.rescue`：八运被埋者（火炎土燥），九运金水解燥而救。
 - 木不参与判定（中间调剂）。
+
+九运的供给纹理（`eraSupply('九运')` 返回，非判定键）：**土生金而非埋金**——
+个人能拿得出的真东西（金）出土；火已成银河AI之火：平权（土）垄断、主真智流（水），
+与八运的资源特权相反。
 
 ## B 端集成指引
 
@@ -276,6 +282,7 @@ Core axiom: **chart affinity to an era is judged by what the chart *needs* (喜�
   redefined. Verdicts are dual-axis now — worldly supply plus meaning (`jiuyun.meaning-native` for
   those rooted in spirit, expression, or detachment, and for long-"stagnant" charts finally granted
   existential legitimacy; `jiuyun.meaning-learning` for 8th-era stage players who must learn to
-  leave the stage). Built for the 80% who were never in the spotlight.
+  leave the stage; `jiuyun.meaning-void` for those with no roots, no outlet, and no stage left —
+  the old goals expired before new ones took shape). Built for the 80% who were never in the spotlight.
 Outputs are structured verdict keys (`keys`) for integrators to map into their own wording.
 Zero dependencies. Apache-2.0.

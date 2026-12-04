@@ -145,6 +145,14 @@ test('⑨ 意义观照轴（东森 2026-11-24·定风波层）', () => {
   });
   assert.equal(stage.meaningAxis.axis, 'learning');
   assert.ok(stage.keys.includes('jiuyun.meaning-learning'));
+  // 失重淤塞（东森 2026-11-30 定）：无根、无出口、无明确舞台——悬空 → void
+  const hanging = classifyEra({
+    wuxingScore: { 木: 3, 火: 1, 土: 1.5, 金: 1.5, 水: 1 },
+    dayMasterWuxing: '木', isStrong: true, hanNuan: '中和',
+    flow: { shuMu: false, xieJin: false, runShui: false },
+  });
+  assert.equal(hanging.meaningAxis.axis, 'void');
+  assert.ok(hanging.keys.includes('jiuyun.meaning-void'));
 });
 
 test('大运落段与流年节点', () => {

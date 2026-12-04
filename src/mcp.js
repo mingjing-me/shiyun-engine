@@ -47,7 +47,7 @@ server.tool(
       金: z.number().default(0), 水: z.number().default(0),
     }).describe('五行分值（含量，仅参考不主导）'),
     dayMasterWuxing: z.enum(['木', '火', '土', '金', '水']).describe('日主五行'),
-    isStrong: z.boolean().nullable().optional().describe('身强弱；土日主判淤塞时传 null'),
+    isStrong: z.boolean().nullable().optional().describe('身强弱；土日主判通塞时传 null'),
     hanNuan: z.enum(['寒', '燥', '湿', '中和']).optional().describe('寒暖燥湿'),
     congGe: z.object({
       isCong: z.boolean(), wangElement: z.enum(['木', '火', '土', '金', '水']).nullable().optional(),

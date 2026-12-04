@@ -57,7 +57,7 @@ export function eraSupply(era) {
  * @typedef {Object} EraInput
  * @property {Record<string, number>} wuxingScore  五行分值（含量，仅作参考，不主导判定）
  * @property {string} dayMasterWuxing              日主五行
- * @property {boolean|null} [isStrong]             身强弱；土日主判淤塞时传 null（不以强弱论）
+ * @property {boolean|null} [isStrong]             身强弱；土日主判通塞时传 null（不以强弱论）
  * @property {'寒'|'燥'|'湿'|'中和'} [hanNuan]
  * @property {{isCong:boolean, wangElement?:string|null, joint?:string}} [congGe]  从格信息
  * @property {{shuMu:boolean, xieJin:boolean, runShui:boolean}} [flow]  流通信号：木疏(有根未合)/金泄(透)/水润(显)
@@ -167,6 +167,9 @@ function flowStateOf(input, unholdable, yong) {
  *  原生 native：精神有根（印气足）或感受有出口（食伤有气），或天生离相（空亡/华盖重），
  *    以及卡住之盘——被成败判刑多年者，九运给的是「存在的正当性」：以不同方式活着=正当。
  *  学习 learning：财官结构为主（八运舞台盘）——要学的是下场，从舞台逻辑切换到观照逻辑。
+ *  失重淤塞 void（东森 2026-11-30 定）：精神无根、感受无出口、亦无明确舞台可下——
+ *    旧目标已失效、新目标未立，悬在中间两头不落地。与卡住不同：
+ *    卡住是能量闭环无出口（能量层），失重淤塞是意义悬空（意义层）。
  * 注：舞台上永远只有 20%（东森 80/20 观察）——本轴为那 80% 而设。
  */
 function meaningAxisOf(input, stagnant) {
@@ -185,7 +188,8 @@ function meaningAxisOf(input, stagnant) {
   if (caiGuanShare >= 0.45) { // CALIB 0.45
     return { axis: 'learning', why: '八运舞台盘：九运要学的是下场，换一副尺子量自己' };
   }
-  return { axis: 'learning', why: '意义轴未明，按学习态读' };
+  // 三不靠：无根、无出口、无明确舞台——旧目标已失效、新目标未立，悬空
+  return { axis: 'void', why: '失重淤塞：意义层悬空，方向未立——不是能量闭环，是意义真空' };
 }
 
 /**
