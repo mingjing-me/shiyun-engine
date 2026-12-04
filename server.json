@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.mingjing-me/shiyun-engine",
   "title": "世运引擎 · shiyun-engine",
-  "description": "把「三元九运」写成可计算判定的世运引擎：判定一个盘在九运里是得世、反埋、托不住，还是卡住／失重淤塞。适用场景：为职业与人生节点分析补充时代维度、需要结构化运势判定键、需要可核对的判定依据时调用。Era-luck (San Yuan Jiu Yun) verdict engine for BaZi charts — returns structured verdict keys (bayun.favored / bayun.buried / bayun.propped / jiuyun.blocked / jiuyun.meaning-void) for agents doing career and life-timing analysis.",
+  "description": "世运引擎：三元九运×命盘叠加判定（得世/反埋/托不住/卡住/失重淤塞），输出结构化判定键。Era-luck verdict keys for BaZi charts.",
   "version": "0.8.1",
   "repository": {
     "url": "https://github.com/mingjing-me/shiyun-engine",
